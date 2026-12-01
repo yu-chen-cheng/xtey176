@@ -28,6 +28,7 @@
 - **AI 配音模型：** 正式版（不加 `--free`）；金鑰已存在 Claude Code 環境「xtey176」的 Network secrets（api.fish.audio）
 - **AI 配音語氣：** 原本念起來太平淡。在 tts-text.txt 句首加中括號語氣指示（例：`[語氣生動、有活力]`），Fish Audio 不會念出來；不要用英文小括號 `(excited)`，會被念出來
 - **AI 配音念法（台灣音）：** 在 tts-text.txt 用同音字替換，字幕不改：肋骨→樂骨、手肘→手軸
+- **AI 配音語速：** `--speed 1.15`（1.0 太慢，觀眾容易滑走）
 
 ## 我的立場
 
