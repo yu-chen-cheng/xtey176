@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- GSAP 由 prepare-composition.py 從 node_modules 複製（不走 CDN） -->
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* 配色：brands/fascia/brand.md */
+      :root {
+        --bg: #24170f; --ink: #f5ede3; --hi: #ffffff; --muted: #b8a898;
+        --r1: #d9744f; --r2: #a8b89a; --r3: #e3ba8f; --r4: #8a7a6e;
+        --brand: #632c17; --cream: #f5ede3; --air: #2f2018;
+        --soft: rgba(245, 237, 227, 0.1);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+      .title { left: 65px; right: 65px; top: 210px; text-align: center; font-size: 88px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+      .subtitle { left: 65px; right: 65px; top: 240px; text-align: center; font-size: 66px; font-weight: 900; line-height: 1.2; }
+      .footnote { left: 76px; right: 76px; text-align: center; font-size: 34px; font-weight: 700; color: var(--muted); }
+      .pill {
+        display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+        background: var(--hi); color: var(--bg); border-radius: 999px;
+        padding: 13px 37px; font-size: 41px; font-weight: 900; line-height: 1.2;
+      }
+      .card { left: 65px; top: 380px; width: 950px; height: 900px; border-radius: 32px; overflow: hidden; background: var(--air); }
+      .card svg { display: block; }
+      .lbl { font: 700 38px "Noto Sans TC", sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--air); stroke-width: 10px; stroke-linejoin: round; }
+      .lead { stroke: var(--ink); stroke-opacity: 0.75; stroke-width: 3; fill: none; }
+      .dot { fill: var(--ink); }
+
+      /* 字幕（無聲版：比預設大一級） */
+      #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 76px; font-weight: 700; line-height: 1.35; text-wrap: balance; opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.08" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="55.08" data-track-index="9" data-volume="1"></audio>
+
+      <!-- S1–S5：上半身剖面（0–37.27） -->
+      <section id="gmain" class="clip scene" data-start="0" data-duration="37.27" data-track-index="1">
+        <h1 id="t1" class="abs title">肩頸硬，<span style="color:var(--r3)">問題在胸口？</span></h1>
+        <h2 id="t2" class="abs subtitle">坐電腦前的你</h2>
+        <h2 id="t3" class="abs subtitle">胸口裡的<span style="color:var(--r3)">小肌肉</span></h2>
+        <h2 id="t4" class="abs subtitle">研究：胸小肌長度 vs 抬手</h2>
+        <h2 id="t5" class="abs subtitle"><span style="color:var(--r1)">前面拉</span>，後面撐</h2>
+        <h2 id="t6" class="abs subtitle">解剖列車 Anatomy Trains</h2>
+
+        <div id="card" class="abs card">
+          <svg width="950" height="900" viewBox="0 0 950 900">
+            <defs>
+              <pattern id="muscle" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+                <rect width="22" height="22" fill="#9E4444" /><rect width="6" height="22" fill="#B65A5A" />
+              </pattern>
+              <radialGradient id="glowR"><stop offset="0" stop-color="#D9744F" stop-opacity=".75" /><stop offset="1" stop-color="#D9744F" stop-opacity="0" /></radialGradient>
+              <radialGradient id="glowG"><stop offset="0" stop-color="#A8B89A" stop-opacity=".75" /><stop offset="1" stop-color="#A8B89A" stop-opacity="0" /></radialGradient>
+              <marker id="ahR" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D9744F" /></marker>
+            </defs>
+
+            <g id="world">
+              <!-- 電腦 -->
+              <g id="pc" stroke="#8A7A6E" stroke-width="8" fill="none" stroke-linecap="round">
+                <rect x="760" y="360" width="150" height="190" rx="12" />
+                <line x1="835" y1="550" x2="835" y2="640" />
+                <line x1="560" y1="650" x2="950" y2="650" />
+              </g>
+
+              <!-- 頭與身體（側面，面向右） -->
+              <g id="head">
+                <circle cx="440" cy="165" r="80" fill="#6B4434" />
+                <path d="M505,150 q22,20 8,42" stroke="#8A5A46" stroke-width="6" fill="none" />
+              </g>
+              <path id="torso" d="M392,232 C372,300 340,380 336,520 C332,640 340,760 345,900 L585,900 C585,760 590,640 588,560 C600,470 590,390 560,330 C530,300 500,280 488,232 Z" fill="#5A3A2C" />
+
+              <!-- 頸椎、胸椎 -->
+              <g id="spine" fill="#E8DCC8">
+                <rect x="402" y="236" width="26" height="20" rx="5" /><rect x="400" y="262" width="26" height="20" rx="5" />
+                <rect x="397" y="288" width="26" height="20" rx="5" /><rect x="393" y="314" width="27" height="22" rx="5" />
+                <rect x="386" y="342" width="28" height="24" rx="5" /><rect x="378" y="372" width="28" height="24" rx="5" />
+                <rect x="371" y="402" width="28" height="26" rx="5" /><rect x="366" y="434" width="28" height="26" rx="5" />
+                <rect x="363" y="466" width="28" height="26" rx="5" /><rect x="361" y="498" width="28" height="26" rx="5" />
+              </g>
+
+              <!-- 肋骨（切面弧線） -->
+              <g id="ribs" stroke="#E8DCC8" stroke-width="9" fill="none" stroke-linecap="round" opacity=".85">
+                <path d="M400,380 C470,370 530,380 556,400" />
+                <path d="M394,425 C470,418 540,428 568,448" />
+                <path d="M390,472 C470,468 548,478 574,498" />
+                <path d="M388,520 C470,518 550,528 576,548" />
+                <path d="M388,568 C470,568 548,578 572,598" />
+              </g>
+
+              <!-- 後頸：上斜方肌 -->
+              <g id="trapG">
+                <circle id="neckGlow" cx="395" cy="285" r="110" fill="url(#glowR)" />
+                <circle id="neckGlowG" cx="395" cy="285" r="110" fill="url(#glowG)" opacity="0" />
+                <path id="trap" d="M378,205 C362,260 360,300 392,340 L470,338 C440,305 408,262 404,205 Z" fill="url(#muscle)" />
+              </g>
+
+              <!-- 肩帶：肩胛骨、鎖骨、手臂（會往前縮） -->
+              <g id="shoulder">
+                <path id="scap" d="M392,330 L438,326 L452,350 L506,346 L512,360 L456,372 L440,520 L410,530 L396,430 Z" fill="#E8DCC8" opacity=".92" />
+                <line id="clav" x1="470" y1="322" x2="556" y2="345" stroke="#E8DCC8" stroke-width="14" stroke-linecap="round" />
+                <g id="armDown">
+                  <path d="M448,330 C432,420 430,520 440,620 L486,620 C494,520 496,420 492,330 Z" fill="#6B4434" />
+                  <path d="M445,600 C520,610 580,622 640,630 L640,660 C580,660 510,656 440,640 Z" fill="#6B4434" />
+                </g>
+                <circle id="jointDot" cx="472" cy="336" r="14" fill="#FFFFFF" opacity="0" />
+              </g>
+
+              <!-- 胸小肌（本集主角） -->
+              <path id="pm" d="M506,352 L560,412 L578,530 L548,520 L530,440 Z" fill="#9E4444" />
+              <!-- 胸大肌（半透明蓋在上面） -->
+              <path id="pmaj" d="M470,338 L560,344 C600,420 600,520 570,590 L478,410 Z" fill="#B65A5A" opacity=".55" />
+
+              <!-- 手臂往前伸（S5 用） -->
+              <g id="armOut" opacity="0">
+                <path d="M462,318 C600,310 760,320 870,338 L872,380 C760,382 600,378 470,372 Z" fill="#6B4434" />
+                <ellipse cx="895" cy="358" rx="34" ry="26" fill="#6B4434" />
+                <path d="M890,334 q20,-20 34,-6" stroke="#6B4434" stroke-width="14" fill="none" stroke-linecap="round" />
+              </g>
+              <path id="trainLine" d="M560,520 C520,470 500,420 512,368 C540,350 620,368 720,372 S860,368 918,330" fill="none" stroke="#E3BA8F" stroke-width="16" stroke-linecap="round" opacity="0" />
+
+              <!-- 箭頭 -->
+              <line id="arrFwd" x1="520" y1="270" x2="640" y2="270" stroke="#D9744F" stroke-width="12" stroke-linecap="round" marker-end="url(#ahR)" opacity="0" />
+              <line id="arrPull" x1="515" y1="360" x2="590" y2="430" stroke="#D9744F" stroke-width="10" stroke-linecap="round" marker-end="url(#ahR)" opacity="0" />
+              <line id="arrFront" x1="590" y1="460" x2="720" y2="460" stroke="#D9744F" stroke-width="14" stroke-linecap="round" marker-end="url(#ahR)" opacity="0" />
+              <line id="arrBack" x1="360" y1="270" x2="230" y2="270" stroke="#D9744F" stroke-width="14" stroke-linecap="round" marker-end="url(#ahR)" opacity="0" />
+              <line id="rope" x1="405" y1="290" x2="540" y2="450" stroke="#F5EDE3" stroke-width="6" stroke-dasharray="14 10" opacity="0" />
+              <text id="hand" x="230" y="300" font-size="96" font-family="Noto Color Emoji" opacity="0">✋</text>
+            </g>
+
+            <!-- 標籤（在鏡頭推近後的座標） -->
+            <g id="lb-scap" opacity="0">
+              <line class="lead" x1="630" y1="200" x2="492" y2="282" /><circle class="dot" cx="492" cy="282" r="8" />
+              <text class="lbl" x="640" y="214">肩胛骨（喙突）</text>
+            </g>
+            <g id="lb-pm" opacity="0">
+              <line class="lead" x1="690" y1="410" x2="548" y2="440" /><circle class="dot" cx="548" cy="440" r="8" />
+              <text class="lbl" x="700" y="424" style="fill:#E3BA8F;font-weight:900">胸小肌</text>
+            </g>
+            <g id="lb-rib" opacity="0">
+              <line class="lead" x1="660" y1="620" x2="590" y2="560" /><circle class="dot" cx="590" cy="560" r="8" />
+              <text class="lbl" x="620" y="668">肋骨（第 3～5 肋）</text>
+            </g>
+            <g id="lb-tight" opacity="0">
+              <text class="lbl" x="660" y="790" style="fill:#D9744F;font-weight:900;font-size:46px">容易變緊</text>
+            </g>
+            <g id="lb-push" opacity="0">
+              <text class="lbl" x="70" y="140" style="fill:#D9744F;font-weight:900">一直撐</text>
+            </g>
+            <g id="lb-back" opacity="0">
+              <text class="lbl" x="40" y="820" style="fill:#D9744F;font-weight:900;font-size:46px">又打回原形</text>
+            </g>
+            <g id="lb-line" opacity="0">
+              <text class="lbl" x="600" y="520" style="fill:#E3BA8F;font-weight:900;font-size:46px">臂前深線</text>
+              <text class="lbl" x="600" y="572" style="font-size:30px">胸小肌→手臂內側→拇指</text>
+            </g>
+          </svg>
+
+          <div id="qmark" class="abs" style="left:520px;top:400px;width:90px;height:90px;border-radius:50%;background:var(--r3);color:var(--bg);display:grid;place-items:center;font-size:64px;font-weight:900;box-shadow:0 0 0 8px rgba(255,255,255,.85)">?</div>
+          <div id="dayIcon" class="abs" style="right:40px;top:30px;width:110px;height:110px">
+            <span id="moon" class="abs emo" style="inset:0;font-size:96px;opacity:0">🌙</span>
+            <span id="sun" class="abs emo" style="inset:0;font-size:96px;opacity:0">☀️</span>
+          </div>
+
+          <!-- S3：抬手對照（疊在卡片上） -->
+          <div id="cmp" class="abs" style="inset:0;background:var(--air);opacity:0">
+            <svg width="950" height="900" viewBox="0 0 950 900">
+              <g id="pnA" transform="translate(30,60)">
+                <rect width="420" height="700" rx="24" fill="#24170F" />
+                <text x="210" y="70" text-anchor="middle" font-size="40" font-weight="900" fill="#A8B89A">胸小肌較長</text>
+                <ellipse cx="200" cy="420" rx="120" ry="190" fill="#5A3A2C" />
+                <g id="scA"><path d="M120,250 L170,240 L150,430 L110,420 Z" fill="#E8DCC8" /><circle cx="175" cy="250" r="10" fill="#E8DCC8" /></g>
+                <line x1="178" y1="252" x2="270" y2="360" stroke="#A8B89A" stroke-width="18" stroke-linecap="round" />
+                <g id="armA"><rect x="152" y="250" width="40" height="200" rx="20" fill="#8A5A46" /></g>
+                <circle cx="172" cy="255" r="12" fill="#FFFFFF" />
+              </g>
+              <g id="pnB" transform="translate(500,60)">
+                <rect width="420" height="700" rx="24" fill="#24170F" />
+                <text x="210" y="70" text-anchor="middle" font-size="40" font-weight="900" fill="#D9744F">胸小肌較短</text>
+                <ellipse cx="200" cy="420" rx="120" ry="190" fill="#5A3A2C" />
+                <g id="scB"><path d="M120,250 L170,240 L150,430 L110,420 Z" fill="#E8DCC8" /><circle cx="175" cy="250" r="10" fill="#E8DCC8" /></g>
+                <line id="pmB" x1="178" y1="252" x2="250" y2="330" stroke="#D9744F" stroke-width="24" stroke-linecap="round" />
+                <g id="armB"><rect x="152" y="250" width="40" height="200" rx="20" fill="#8A5A46" /></g>
+                <circle id="jB" cx="172" cy="255" r="12" fill="#FFFFFF" />
+              </g>
+              <text id="neq" x="475" y="450" text-anchor="middle" font-size="110" font-weight="900" fill="#FFFFFF" opacity="0">≠</text>
+            </svg>
+          </div>
+        </div>
+
+        <div id="fn3" class="abs footnote" style="top:1300px">Borstad &amp; Ludewig, JOSPT 2005</div>
+        <div id="fn5" class="abs footnote" style="top:1300px">Myers, Anatomy Trains, 4th ed. 2020</div>
+      </section>
+
+      <!-- S6：門框伸展（37.27–45.84） -->
+      <section id="g6" class="clip scene" data-start="37.27" data-duration="8.57" data-track-index="1">
+        <h1 id="t7" class="abs" style="left:65px;top:220px;font-size:88px;font-weight:900">門框伸展</h1>
+        <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <!-- 計時圈 -->
+          <g id="timer" opacity="0">
+            <circle cx="895" cy="275" r="92" fill="none" stroke="rgba(245,237,227,.18)" stroke-width="16" />
+            <circle id="timerArc" cx="895" cy="275" r="92" fill="none" stroke="#E3BA8F" stroke-width="16" stroke-linecap="round"
+              stroke-dasharray="578" stroke-dashoffset="578" transform="rotate(-90 895 275)" />
+            <text x="895" y="270" text-anchor="middle" font-size="58" font-weight="900" fill="#F5EDE3">30</text>
+            <text x="895" y="322" text-anchor="middle" font-size="34" font-weight="700" fill="#F5EDE3">秒</text>
+          </g>
+          <!-- 門框 -->
+          <g fill="#8A7A6E">
+            <rect x="200" y="470" width="40" height="830" rx="6" />
+            <rect x="840" y="470" width="40" height="830" rx="6" />
+            <rect x="200" y="450" width="680" height="40" rx="6" />
+          </g>
+          <line x1="120" y1="1300" x2="960" y2="1300" stroke="#8A7A6E" stroke-width="6" />
+          <!-- 人（正面） -->
+          <g id="fig" stroke="#F5EDE3" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <circle cx="540" cy="650" r="62" fill="#24170F" />
+            <line x1="540" y1="712" x2="540" y2="1000" />
+            <line x1="540" y1="1000" x2="490" y2="1290" />
+            <line x1="540" y1="1000" x2="590" y2="1290" />
+            <line x1="440" y1="760" x2="640" y2="760" />
+            <g id="armsDn">
+              <polyline points="440,760 410,900 400,1010" />
+              <polyline points="640,760 670,900 680,1010" />
+            </g>
+            <g id="armsUp" opacity="0">
+              <polyline points="440,760 258,760 258,600" />
+              <polyline points="640,760 822,760 822,600" />
+            </g>
+            <ellipse id="chestL" cx="500" cy="810" rx="34" ry="24" fill="#D9744F" stroke="none" />
+            <ellipse id="chestR" cx="580" cy="810" rx="34" ry="24" fill="#D9744F" stroke="none" />
+          </g>
+        </svg>
+        <div id="pull" class="abs pill" style="left:50%;top:1170px;transform:translateX(-50%);font-size:40px;background:var(--r2)">胸口有拉開感</div>
+        <div id="fn6" class="abs footnote" style="top:1316px">有拉開感就好，不要拉到痛</div>
+      </section>
+
+      <!-- S7：品牌卡（45.84–49.58） -->
+      <section id="g7" class="clip scene" data-start="45.84" data-duration="3.74" data-track-index="1" style="background:var(--cream)">
+        <img id="logo" class="abs" src="logo-mark.png" alt="" style="left:450px;top:430px;width:180px;height:408px" />
+        <div id="name" class="abs" style="left:0;right:0;top:900px;text-align:center;font-size:110px;font-weight:900;color:var(--brand)">宇辰</div>
+        <div id="brandline" class="abs" style="left:0;right:0;top:1060px;text-align:center;font-size:44px;font-weight:700;color:var(--brand);letter-spacing:0.12em">FASCIA 法夏・筋膜結構美學</div>
+        <div id="founder" class="abs" style="left:0;right:0;top:1140px;text-align:center;font-size:36px;font-weight:700;color:#8A5A46;letter-spacing:0.08em">創辦人</div>
+      </section>
+
+      <!-- S8：結尾 CTA（49.58–55.08）；文字由 project.json 填入 -->
+      <section id="g8" class="clip scene" data-start="49.58" data-duration="5.5" data-track-index="1">
+        <div id="s8-q" class="abs" data-cta="question" style="left:65px;right:65px;top:420px;text-align:center;font-size:84px;font-weight:900;line-height:1.3;text-wrap:balance">你也是按完隔天又打回原形嗎？</div>
+        <div id="s8-card" class="abs" style="left:110px;top:760px;width:860px;height:360px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
+          <span class="emo" style="font-size:110px">💬</span>
+          <span style="font-size:84px;font-weight:900">留言</span>
+          <span id="s8-kw" data-cta="keyword" style="display:inline-block;background:var(--r3);border-radius:40px;padding:10px 40px;font-size:130px;font-weight:900;line-height:1.15">肩頸</span>
+        </div>
+        <div id="s8-act" class="abs" data-cta="action-tail" style="left:65px;right:65px;top:1180px;text-align:center;font-size:56px;font-weight:700;text-wrap:balance">我把肩頸緊繃自我檢測表傳給你！</div>
+      </section>
+
+      <!-- 字幕（prepare-composition.py 依 transcript.srt 產生） -->
+      <div id="captions" class="clip" data-start="0" data-duration="55.08" data-track-index="5" data-hide-from="49.58">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.60" data-e="1.71">肩頸一直按</p>
+        <p data-s="1.71" data-e="4.33">一直硬？問題可能在胸口</p>
+        <p data-s="4.33" data-e="5.44">你坐電腦前</p>
+        <p data-s="5.44" data-e="8.07">肩膀是不是慢慢往前縮？</p>
+        <p data-s="8.07" data-e="10.29">胸口前面有一條小肌肉</p>
+        <p data-s="10.29" data-e="11.58">叫胸小肌</p>
+        <p data-s="11.58" data-e="12.91">它一頭接肋骨</p>
+        <p data-s="12.91" data-e="14.87">一頭拉住肩胛骨</p>
+        <p data-s="14.87" data-e="16.64">坐久了，它容易變緊</p>
+        <p data-s="16.64" data-e="18.38">把肩膀往前拉</p>
+        <p data-s="18.38" data-e="19.49">有研究發現</p>
+        <p data-s="19.49" data-e="21.67">胸小肌比較短的人</p>
+        <p data-s="21.67" data-e="23.44">抬手時肩胛骨動的</p>
+        <p data-s="23.44" data-e="25.18">方式也不一樣</p>
+        <p data-s="25.18" data-e="26.29">前面一直拉</p>
+        <p data-s="26.29" data-e="28.91">後面的肩頸就得一直撐</p>
+        <p data-s="28.91" data-e="30.24">所以只按後面</p>
+        <p data-s="30.24" data-e="32.20">隔天又打回原形</p>
+        <p data-s="32.20" data-e="33.53">在解剖列車裡</p>
+        <p data-s="33.53" data-e="35.31">胸小肌和手臂內側</p>
+        <p data-s="35.31" data-e="37.27">是同一條筋膜線</p>
+        <p data-s="37.27" data-e="39.93" style="font-size:71px">回家試試看：手肘靠在門框上</p>
+        <p data-s="39.93" data-e="41.67">身體慢慢往前</p>
+        <p data-s="41.67" data-e="44.33" style="font-size:71px">停三十秒，胸口有拉開感就好</p>
+        <p data-s="44.33" data-e="45.84">不要拉到痛</p>
+        <p data-s="45.84" data-e="46.73">我是宇辰</p>
+        <p data-s="46.73" data-e="47.62">FASCIA 法夏筋</p>
+        <p data-s="47.62" data-e="49.58">膜調理的創辦人</p>
+        <p data-s="49.58" data-e="50.47">留言「肩頸」</p>
+        <p data-s="50.47" data-e="52.24">我把肩頸緊繃自我</p>
+        <p data-s="52.24" data-e="53.98">檢測表傳給你！</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeIn = (s, t, d = 0.35) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, t);
+      const fadeOut = (s, t, to = 0) => tl.to(s, { opacity: to, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.04) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, svgOrigin: undefined }, t);
+      };
+      const draw = (s, t, d = 0.4) => {
+        document.querySelectorAll(s + " .lead").forEach((l) => {
+          const len = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value);
+          gsap.set(l, { strokeDasharray: len, strokeDashoffset: len });
+          tl.to(l, { strokeDashoffset: 0, duration: d, ease: "power1.out" }, t);
+        });
+        fadeIn(s, t, 0.3);
+      };
+
+      gsap.set(["#t2", "#t3", "#t4", "#t5", "#t6", "#fn3", "#fn5"], { opacity: 0 });
+
+      // S1（0–4.33）標題第 0 格就在
+      tl.to("#neckGlow", { opacity: 0.55, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.2);
+      pop("#qmark", 3.49);
+      fadeOut(["#t1", "#qmark"], 4.1);
+
+      // S2（4.33–18.38）
+      fadeUp("#t2", 4.4);
+      tl.to("#shoulder", { x: 26, y: 14, rotation: 6, svgOrigin: "430 330", duration: 2, ease: "sine.inOut" }, 4.6);
+      tl.to("#head", { x: 34, y: 10, duration: 2, ease: "sine.inOut" }, 4.6);
+      tl.to("#pm", { x: 14, y: 8, duration: 2, ease: "sine.inOut" }, 4.6);
+      tl.to("#pmaj", { x: 18, y: 10, duration: 2, ease: "sine.inOut" }, 4.6);
+      fadeIn("#jointDot", 5.44);
+      fadeIn("#arrFwd", 7.0);
+      fadeOut(["#jointDot", "#arrFwd", "#t2"], 7.9);
+      fadeUp("#t3", 8.1);
+      tl.to("#world", { scale: 1.7, svgOrigin: "520 440", duration: 1.2, ease: "power2.inOut" }, 8.3);
+      fadeOut("#pmaj", 9.4);
+      tl.to("#pm", { fill: "#E3BA8F", duration: 0.4 }, 10.51);
+      tl.fromTo("#pm", { filter: "drop-shadow(0 0 0px #fff)" }, { filter: "drop-shadow(0 0 10px #fff)", duration: 0.4 }, 10.51);
+      draw("#lb-pm", 10.51);
+      draw("#lb-rib", 12.47);
+      fadeOut("#lb-pm", 13.8, 0.5);
+      draw("#lb-scap", 13.8);
+      fadeOut("#lb-rib", 16.2, 0.5);
+      tl.to("#pm", { fill: "#D9744F", scaleY: 0.86, svgOrigin: "506 352", duration: 0.8, ease: "sine.inOut" }, 16.2);
+      fadeIn("#lb-tight", 16.2);
+      tl.to("#shoulder", { x: 40, y: 26, rotation: 9, svgOrigin: "430 330", duration: 1.0, ease: "sine.inOut" }, 17.31);
+      fadeIn("#arrPull", 17.31);
+
+      // S3（18.38–25.18）抬手對照
+      fadeOut(["#t3", "#lb-scap", "#lb-tight", "#lb-pm", "#lb-rib", "#arrPull"], 18.3);
+      fadeUp("#t4", 18.45);
+      fadeIn("#cmp", 18.38, 0.4);
+      fadeIn("#fn3", 18.6);
+      tl.to("#pmB", { stroke: "#FFFFFF", duration: 0.2, yoyo: true, repeat: 3 }, 20.16);
+      tl.to("#armA", { rotation: -150, svgOrigin: "172 255", duration: 1.6, ease: "sine.inOut" }, 21.8);
+      tl.to("#scA", { rotation: -22, svgOrigin: "140 340", duration: 1.6, ease: "sine.inOut" }, 21.8);
+      tl.to("#armB", { rotation: -150, svgOrigin: "172 255", duration: 1.6, ease: "sine.inOut" }, 21.8);
+      tl.to("#scB", { rotation: -6, svgOrigin: "140 340", duration: 1.6, ease: "sine.inOut" }, 21.8);
+      tl.to("#jB", { scale: 1.8, svgOrigin: "172 255", duration: 0.3, yoyo: true, repeat: 3 }, 23.3);
+      pop("#neq", 24.11);
+      // 卡片後面先把剖面重設：拉遠、回到拔河狀態
+      tl.set("#world", { scale: 1, svgOrigin: "520 440" }, 24.6);
+      tl.set("#pm", { fill: "#D9744F", filter: "none" }, 24.6);
+
+      // S4（25.18–32.20）拔河
+      fadeOut(["#cmp", "#t4", "#fn3"], 25.18);
+      fadeUp("#t5", 25.3);
+      fadeIn("#arrFront", 25.18);
+      tl.to("#trap", { opacity: 1, duration: 0.1 }, 25.18);
+      fadeIn("#arrBack", 26.29);
+      tl.to("#neckGlow", { opacity: 1, duration: 0.4 }, 26.29);
+      fadeIn("#rope", 26.29);
+      fadeIn("#lb-push", 28.29);
+      tl.to("#trapG", { x: -4, duration: 0.08, yoyo: true, repeat: 5, ease: "none" }, 28.29);
+      fadeOut(["#arrBack", "#lb-push"], 29.4);
+      tl.fromTo("#hand", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 29.4);
+      tl.to("#neckGlow", { opacity: 0, duration: 0.5 }, 29.8);
+      tl.to("#neckGlowG", { opacity: 1, duration: 0.5 }, 29.8);
+      fadeIn("#moon", 30.24);
+      fadeOut("#hand", 30.24);
+      fadeOut("#moon", 30.85);
+      fadeIn("#sun", 30.85);
+      tl.to("#neckGlowG", { opacity: 0, duration: 0.5 }, 30.95);
+      tl.to("#neckGlow", { opacity: 1, duration: 0.5 }, 30.95);
+      fadeIn("#lb-back", 30.5);
+
+      // S5（32.20–37.27）解剖列車
+      fadeOut(["#t5", "#arrFront", "#rope", "#sun", "#lb-back", "#pc", "#armDown", "#neckGlow"], 32.2);
+      fadeUp("#t6", 32.42);
+      tl.to("#shoulder", { x: 0, y: 0, rotation: 0, svgOrigin: "430 330", duration: 0.8 }, 32.3);
+      tl.to("#head", { x: 0, y: 0, duration: 0.8 }, 32.3);
+      tl.to("#pm", { x: 0, y: 0, scaleY: 1, fill: "#E3BA8F", svgOrigin: "506 352", duration: 0.8 }, 32.3);
+      fadeIn("#armOut", 32.5, 0.6);
+      fadeIn("#fn5", 32.6);
+      gsap.set("#trainLine", { strokeDasharray: 900, strokeDashoffset: 900 });
+      tl.set("#trainLine", { opacity: 1 }, 34.42);
+      tl.to("#trainLine", { strokeDashoffset: 0, duration: 1.5, ease: "power1.inOut" }, 34.42);
+      fadeIn("#lb-line", 35.3);
+
+      // S6（37.27–45.84）門框伸展
+      fadeIn("#armsUp", 39.27);
+      fadeOut("#armsDn", 39.27);
+      tl.to("#fig", { scale: 1.07, svgOrigin: "540 1290", duration: 1.5, ease: "sine.inOut" }, 40.82);
+      fadeIn("#timer", 41.89);
+      tl.to("#timerArc", { strokeDashoffset: 0, duration: 3.8, ease: "none" }, 41.95);
+      tl.to(["#chestL", "#chestR"], { fill: "#A8B89A", scaleX: 1.25, transformOrigin: "50% 50%", duration: 0.8 }, 43.22);
+      gsap.set(["#pull", "#fn6"], { opacity: 0 });
+      fadeUp("#pull", 43.22);
+      fadeIn("#fn6", 43.6);
+
+      // S7（45.84–49.58）品牌卡；字幕改深色
+      tl.set("#captions", { color: "#632C17" }, 45.84);
+      pop("#logo", 45.9);
+      fadeUp("#name", 46.29);
+      fadeUp("#brandline", 46.73);
+      fadeUp("#founder", 47.1);
+      tl.set("#captions", { color: "#F5EDE3" }, 49.58);
+
+      // S8 CTA（49.58–55.08）
+      fadeUp("#s8-q", 49.7);
+      pop("#s8-card", 50.02);
+      breathe("#s8-kw", 50.5, 55.0, 1.06);
+      fadeUp("#s8-act", 52.24);
+
+      // 字幕
+      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      document.querySelectorAll("#captions p").forEach((p) => {
+        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        if (s >= hideFrom) return;
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 55.08);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

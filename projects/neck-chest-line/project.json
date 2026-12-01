@@ -1,0 +1,17 @@
+{
+  "title": "肩頸痛，問題可能在胸口？",
+  "brand": "fascia",
+  "mode": "A",
+  "audio": "silent",
+  "visual": "cross-section",
+  "cta": {
+    "question": "你也是按完隔天又打回原形嗎？",
+    "action": "留言「肩頸」，我把肩頸緊繃自我檢測表傳給你！",
+    "keyword": "肩頸"
+  },
+  "caption": {
+    "px": 76,
+    "line_units": 12.2,
+    "keywords": []
+  }
+}
