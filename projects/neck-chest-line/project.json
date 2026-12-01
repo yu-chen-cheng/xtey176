@@ -1,7 +1,7 @@
 {
   "title": "肩頸痛，問題可能在胸口？",
   "brand": "fascia",
-  "mode": "A",
+  "mode": "A", "audio": "silent",
   "visual": "cross-section",
   "cta": {
     "question": "你也是按完隔天又打回原形嗎？",

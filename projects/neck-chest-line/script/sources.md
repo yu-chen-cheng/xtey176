@@ -7,4 +7,4 @@
 | 3 | 在解剖列車裡，胸小肌和手臂內側屬於同一條筋膜線（臂前深線 Deep Front Arm Line） | Myers TW. *Anatomy Trains*（4th ed., Elsevier, 2020），Arm Lines 章節 | 待使用者確認 |
 | 4 | 門框伸展停 30 秒 | ACSM's Guidelines for Exercise Testing and Prescription（11th ed., 2021）：靜態伸展每次維持 10～30 秒 | 待使用者確認 |
 
-> 「坐久了胸小肌越縮越短」是常見的姿勢說法，研究證據不一致；腳本用「坐久了，它越縮越短」較口語，若想更保守可改成「坐久了，它容易變緊」。
+> 使用者選用較保守的說法「坐久了，它容易變緊」。
